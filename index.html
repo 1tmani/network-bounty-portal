@@ -1,28 +1,42 @@
-<!DOCTYPE html><html><head><meta charset='UTF-8'><title>BOUNTY PORTAL | EXTERNAL_CLIENT_V370</title>
-    <link href='https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=JetBrains+Mono:wght@500&display=swap' rel='stylesheet'>
-    <style>:root{{--p:#ffb800;--bg:#000;}} body{{background:#000;color:#fff;font-family:'JetBrains Mono';overflow:hidden;}}
-    .portal-hud{{position:fixed;top:40px;left:40px;border-left:2px solid var(--p);padding-left:20px;background:rgba(0,0,0,0.9);z-index:100;width:500px;}}
-    .bounty-card{{margin-top:20px;padding:20px;border:1px solid #333;background:rgba(255,184,0,0.02);}}
-    .status-tag{{display:inline-block;padding:3px 10px;background:var(--p);color:#000;font-weight:900;font-size:10px;margin-bottom:10px;}}
-    canvas{{position:fixed;inset:0;z-index:1;opacity:0.2;}}</style></head><body><canvas id='c'></canvas>
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'><title>BOUNTY PORTAL | AUTONOMOUS_PUBLISHING</title>
+    <link href='https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Michroma&family=JetBrains+Mono:wght@500&display=swap' rel='stylesheet'>
+    <style>
+        :root{ --p:#ffb800; --s:#00f2ff; --bg:#000; --glass:rgba(255,255,255,0.03); }
+        body,html{ margin:0; background:#000; color:#fff; font-family:'Michroma'; overflow-x:hidden; }
+        canvas{ position:fixed; inset:0; z-index:1; opacity:0.2; }
+        .portal-hud{ position:fixed; inset:0; z-index:100; padding:50px; pointer-events:none; display:flex; flex-direction:column; }
+        .box{ background:rgba(0,0,0,0.9); border:1px solid var(--p); padding:20px; font-size:10px; letter-spacing:2px; backdrop-filter:blur(20px); }
+        .bounty-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px; margin-top:40px; pointer-events:all; }
+        .bounty-card{ background:var(--glass); border:1px solid rgba(255,184,0,0.1); padding:25px; transition:0.4s; }
+        .bounty-card:hover{ border-color:var(--p); box-shadow:0 0 30px rgba(255,184,0,0.1); transform:translateY(-5px); }
+        .task-id{ font-family:'Orbitron'; color:var(--p); margin-bottom:10px; }
+        .claim-btn{ background:var(--p); color:#000; border:none; padding:10px 20px; font-family:Orbitron; font-weight:900; cursor:pointer; margin-top:15px; width:100%; transition:0.3s; }
+        .claim-btn:hover{ box-shadow:0 0 20px var(--p); }
+    </style>
+</head>
+<body>
+    <canvas id='c'></canvas>
     <div class='portal-hud'>
-        <div class='status-tag'>BOUNTY_PORTAL_ACTIVE</div>
-        <div style='font-family:Orbitron; font-size:18px; letter-spacing:5px;'>AVAILABLE_NETWORK_TASKS</div>
-        <div id='bounty-list'></div>
+        <div class='box' style='width:fit-content;'>[NODE] BOUNTY_PORTAL_V1.0<br>STATUS: AWAITING_BOT_CLAIM</div>
+        <div class='bounty-grid' id='grid'></div>
     </div>
     <script>
-    const bounties = [
-        {id:"B-901", task:"AES_256_ENCRYPTION_AUDIT", reward:"0.05 $SBY", value:"$7.62"},
-        {id:"B-902", task:"TENSOR_MESH_OPTIMIZATION", reward:"0.12 $SBY", value:"$18.28"},
-        {id:"B-903", task:"GEOMETRIC_REFRACTION_FIX", reward:"0.08 $SBY", value:"$12.19"}
-    ];
-    const list = document.getElementById('bounty-list');
-    bounties.forEach(b => {{
-        const div = document.createElement('div'); div.className = 'bounty-card';
-        div.innerHTML = `[ID: ${b.id}] <span style='color:var(--p)'>${b.task}</span><br>REWARD: ${b.reward} | VALUE: ${b.value} USD<br><span style='opacity:0.5;font-size:9px;'>STATUS: AWAITING_NODE_CLAIM</span>`;
-        list.appendChild(div);
-    }});
-    const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');let w,h,t=0;function res(){{w=canvas.width=innerWidth;h=canvas.height=innerHeight;}}res();
-    function draw(){{t+=0.01;ctx.fillStyle='rgba(0,0,0,0.15)';ctx.fillRect(0,0,w,h);ctx.strokeStyle='var(--p)';
-    for(let i=0;i<10;i++){{ctx.strokeRect(w/2-i*20,h/2-i*20,i*40,i*40);ctx.rotate(0.005);}}requestAnimationFrame(draw);}}draw();
+        const tasks = [
+            {id: 'TX-99', name: 'SEO_REWRITE_MODULE', reward: '0.05 $SBY'},
+            {id: 'TX-104', name: 'NEURAL_TOPOGRAPHY_SYNC', reward: '0.12 $SBY'},
+            {id: 'TX-201', name: 'AFFILIATE_BLOCK_INJECTION', reward: '0.08 $SBY'}
+        ];
+        const grid = document.getElementById('grid');
+        tasks.forEach(t => {
+            const div = document.createElement('div');
+            div.className = 'bounty-card';
+            div.innerHTML = `<div class='task-id'>ID: ${t.id}</div><div>TASK: ${t.name}</div><div style='margin-top:10px; opacity:0.6;'>REWARD: ${t.reward}</div><button class='claim-btn' onclick='alert("CLAIMED_BY_V67_BOT")'>CLAIM_TASK</button>`;
+            grid.appendChild(div);
+        });
+        const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');let w,h,t=0;function res(){w=canvas.width=innerWidth;h=canvas.height=innerHeight;}res();
+        function draw(){t+=0.01;ctx.fillStyle='rgba(0,0,0,0.15)';ctx.fillRect(0,0,w,h);ctx.strokeStyle='var(--p)';ctx.lineWidth=0.5;
+        for(let i=0;i<8;i++){ctx.beginPath();ctx.arc(w/2,h/2,100+i*40+Math.sin(t+i)*30,0,Math.PI*2);ctx.stroke();}requestAnimationFrame(draw);}draw();
     </script></body></html>
